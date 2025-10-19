@@ -1,0 +1,14 @@
+# This file contains the Python dependencies for the project.
+# Install them using: pip install -r requirements.txt
+
+pandas
+numpy
+scikit-learn
+librosa
+matplotlib
+seaborn
+jupyterlab
+pychorus  # For chorus detection
+youtube-dl # For downloading audio
+tensorflow #or 
+torch # Depending on the NN implementation
