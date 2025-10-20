@@ -1,22 +1,23 @@
-"""make_dataset module placeholder
-Functions:
-- load_raw_data(path)
-- save_processed_data(df, path)
-"""
-
-from pathlib import Path
+# src/data/make_dataset.py
 import pandas as pd
+from pathlib import Path
 
+def load_raw_data():
+    """Load raw Spotify dataset"""
+    data_path = Path("data/raw/spotify_hit_prediction_dataset.csv")
+    df = pd.read_csv(data_path)
+    print(f"✅ Loaded dataset with shape: {df.shape}")
+    return df
 
-def load_raw_data(path: str) -> pd.DataFrame:
-    """Load raw data CSV into a DataFrame. Placeholder implementation."""
-    path = Path(path)
-    if not path.exists():
-        raise FileNotFoundError(f"Raw data file not found: {path}")
-    return pd.read_csv(path)
+def clean_data(df):
+    """Clean dataset by handling missing values and encoding 'decade'"""
+    df = df.dropna()
+    df["decade"] = df["decade"].astype("category").cat.codes
+    print("✅ Cleaned dataset and encoded 'decade'")
+    return df
 
-
-def save_processed_data(df: pd.DataFrame, path: str) -> None:
-    """Save processed DataFrame to CSV."""
-    path = Path(path)
-    df.to_csv(path, index=False)
+if __name__ == "__main__":
+    df = load_raw_data()
+    df = clean_data(df)
+    df.to_csv("data/processed/spotify_cleaned.csv", index=False)
+    print("💾 Saved cleaned dataset to data/processed/spotify_cleaned.csv")
